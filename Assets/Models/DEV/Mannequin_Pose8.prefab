@@ -1,91 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2593424527324850954
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1108876162300494078}
-  - component: {fileID: 6299684034153065308}
-  - component: {fileID: 8012911211747372898}
-  m_Layer: 0
-  m_Name: Cylinder
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1108876162300494078
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2593424527324850954}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.03319259, y: 0.073978245, z: 0.28719574}
-  m_LocalScale: {x: 0.05, y: 0.40031382, z: 0.05}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4728840145600782333}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!33 &6299684034153065308
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2593424527324850954}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &8012911211747372898
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2593424527324850954}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &5216346793998271454
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,6 +359,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.0332472
       objectReference: {fileID: 0}
+    - target: {fileID: -2176775602458369350, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b0e2b7564b0ec642b77afe4acd24f87, type: 2}
     - target: {fileID: -1772899142884051812, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.11273075
@@ -899,9 +817,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1016757153237189938, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7089092838616690225}
-    - targetCorrespondingSourceObject: {fileID: -2398759541474018928, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1108876162300494078}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
       insertIndex: -1
@@ -912,9 +827,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7194908571093656989}
-    - targetCorrespondingSourceObject: {fileID: 7131725551077710909, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5061550769457759940}
   m_SourcePrefab: {fileID: 100100000, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
 --- !u!4 &1227772782796006239 stripped
 Transform:
@@ -942,7 +854,7 @@ MonoBehaviour:
   tex: {fileID: 2800000, guid: 6307a6c39055512439b21c7b84f7d353, type: 3}
   updateWhole: 0
   matIndex: 0
-  Rend: {fileID: 4255259556628415533}
+  Rend: {fileID: 9142124682911401175}
 --- !u!114 &462697002713917089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -988,35 +900,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
   m_PrefabInstance: {fileID: 2239929388088469101}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &4255259556628415533 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2600947447523238464, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
-  m_PrefabInstance: {fileID: 2239929388088469101}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4728840145600782333 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2398759541474018928, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
   m_PrefabInstance: {fileID: 2239929388088469101}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &9073954399216794192 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7131725551077710909, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
+--- !u!137 &9142124682911401175 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2176775602458369350, guid: cab9a2090f7234d4ea5702cc6a694720, type: 3}
   m_PrefabInstance: {fileID: 2239929388088469101}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5061550769457759940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9073954399216794192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9e01677c01d37a4da123d71eff3323f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  propertyName: _MainTex
-  tex: {fileID: 2800000, guid: 6307a6c39055512439b21c7b84f7d353, type: 3}
-  updateWhole: 0
-  matIndex: 0
-  Rend: {fileID: 4255259556628415533}
