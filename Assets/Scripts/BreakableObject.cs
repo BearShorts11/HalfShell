@@ -15,9 +15,19 @@ using static ShellBase;
 public class BreakableObject : MonoBehaviour, IDamageable
 {
     [Header("Health Settings")]
-    [field:SerializeField] public float maxHealth { get; private set; }
+    [field: SerializeField] public float maxHealth { get; private set; } = 1;
     [field: SerializeField] public float Health { get; set; }
     // TO-DO: add resistance variable when dmg types are added
+
+    [Header("Item Drops")]
+    // Item List GO: GameObject containing child game objects that get their transforms put into a list.
+    // Done this way for supporting custom values on prefabs on a case by case basis by having a base copy loaded in the level for the breakable object to copy from when it spawn an item.
+    [Tooltip("Empty GameObject from the hiearchy that contains child objects to spawn a copy from")]
+    [SerializeField] private GameObject itemListGO;
+    private Transform[] itemDrop;
+    [Tooltip("For Debugging, do not set")]
+    [SerializeField] private GameObject currentItem;
+
 
     [Header("Damage State Objects")]
     [SerializeField] private ParticleSystem Particles;
@@ -91,6 +101,20 @@ public class BreakableObject : MonoBehaviour, IDamageable
         if (explosive) { fragmentHits = new Collider[fragments]; }
     }
 
+    private void Start()
+    {
+        if (itemListGO)
+        {
+            int i = 0;
+            itemDrop = new Transform[itemListGO.transform.childCount];
+            foreach (Transform t in itemListGO.transform)
+            {
+                itemDrop[i] = t;
+                i++;
+            }
+        }
+    }
+
     public void TakeDamage(float damageAmt, ShellBase.ShellType shellType)
     {
         TakeDamage(damageAmt);
@@ -98,10 +122,16 @@ public class BreakableObject : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damageAmt)
     {
+        if (Health <= 0) return; // Avoid retriggering this, if possible. Yes, this does mean that the object is invincible if the health is set to 0 by default
+
         Health -= damageAmt;
 
         if (Health <= (maxHealth / 2) && Health > 0 && isDamaged == false && damagedPrefab != null) { Chip(); }
-        else if (Health <= 0) { Break(); }
+        else if (Health <= 0) { 
+            Break(); 
+            if (itemListGO)
+                DropItem();
+        }
     }
 
 
@@ -321,5 +351,31 @@ public class BreakableObject : MonoBehaviour, IDamageable
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, explosionRadius); 
         }
+    }
+
+    private void DropItem()
+    {
+        currentItem = GetItem();
+        if (currentItem)
+        {
+            currentItem.SetActive(true);
+            GameObject obj = Instantiate(currentItem, this.transform.position, Quaternion.identity);
+            obj.SetActive(true);
+            currentItem.SetActive(false);
+        }
+    }
+
+    private GameObject GetItem()
+    {
+        if (itemListGO)
+        {
+            if (itemDrop.Length > 1)
+            {
+                return itemDrop[UnityEngine.Random.Range(0,itemDrop.Length)].gameObject;
+            }
+            else
+                return itemDrop[0].gameObject;
+        }
+        return null;
     }
 }
