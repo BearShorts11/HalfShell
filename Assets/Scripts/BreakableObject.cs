@@ -361,6 +361,7 @@ public class BreakableObject : MonoBehaviour, IDamageable
             currentItem.SetActive(true);
             GameObject obj = Instantiate(currentItem, this.transform.position, Quaternion.identity);
             obj.SetActive(true);
+            obj.transform.position = this.transform.position; // Try forcing this position to be at the breakable object's position if for some reason your copy of Unity doesn't do this at Instantiation.
             currentItem.SetActive(false);
         }
     }
