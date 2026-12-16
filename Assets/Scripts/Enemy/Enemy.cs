@@ -17,7 +17,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     public NavMeshAgent agent;
     public Animator animator;
     public RagdollController ragdollController;
-    [SerializeField] private Rigidbody rigidbody;
+    [SerializeField] private Rigidbody rb;
 
     public GameObject BloodSplatterProjector;
     private Material[] decals;
@@ -132,21 +132,24 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     private Vector3 velocity { get { return transform.InverseTransformDirection(agent.velocity) * agent.velocity.sqrMagnitude; } } 
 
-    protected void Startup()
+    protected void CreateStateMachine(StateMachine statemachine)
     {
-        stateMachine = new StateMachine(this);
-
-        Player = FindFirstObjectByType<PlayerBehavior>();
-        agent = GetComponent<NavMeshAgent>();
-        animator = GetComponentInChildren<Animator>();
-        ragdollController = GetComponentInChildren<RagdollController>();
+        stateMachine = statemachine;
 
         if (SpawnAgro)
         {
             AlwaysChase = true;
             stateMachine.Initialize(stateMachine._chaseState);
-        } 
+        }
         else stateMachine.Initialize(stateMachine._idleState);
+    }
+
+    protected void Startup()
+    {
+        Player = FindFirstObjectByType<PlayerBehavior>();
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        ragdollController = GetComponentInChildren<RagdollController>();
 
         if (BloodSplatterProjector != null)
         {
@@ -170,6 +173,9 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         {
             gibSound = RuntimeManager.PathToEventReference("event:/Explosions/Gib_Explosion");
         }
+
+        if (stateMachine == null)
+            CreateStateMachine(new StateMachine(this));
     }
 
     /// <summary>
@@ -317,12 +323,12 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     public virtual void DoKnockback(ShellBase shell)
     {
-        if (rigidbody != null)
+        if (rb != null)
         { 
             agent.updatePosition = false;
-            rigidbody.isKinematic = false;
+            rb.isKinematic = false;
             Vector3 direction = this.transform.position - Player.transform.position;
-            rigidbody.AddForce(direction.normalized * shell.KnockbackAmount, ForceMode.VelocityChange);
+            rb.AddForce(direction.normalized * shell.KnockbackAmount, ForceMode.VelocityChange);
             //rigidbody.isKinematic = true;
             StartCoroutine(KnockbackDelay());
             agent.updatePosition = true;
@@ -332,7 +338,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     private IEnumerator KnockbackDelay()
     {
         yield return new WaitForSeconds(0.5f);
-        rigidbody.isKinematic = true;
+        rb.isKinematic = true;
     }
 
     public void HitEffect(ShellBase shell)
