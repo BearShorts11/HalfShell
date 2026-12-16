@@ -122,6 +122,12 @@ public class PlayerFootstepAudio : MonoBehaviour
                     break;
             }*/
 
+            if (hit.collider.gameObject.TryGetComponent<SurfaceType>(out SurfaceType sType))
+            {
+                currentSurfaceIndex = (int)sType.type;
+                return;
+            }
+
             if (hit.collider.gameObject.TryGetComponent<Renderer>(out Renderer renderer))
                 if (renderer.sharedMaterial == null)
                     currentSurfaceIndex = MaterialSurfaceTypeChecker.GetSurfaceType(renderer.sharedMaterials[1]); // Get the next material specified in the index if there is no material found in the first one (seriously how do you do that) -V

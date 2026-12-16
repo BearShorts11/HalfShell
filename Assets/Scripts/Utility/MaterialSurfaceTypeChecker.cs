@@ -58,6 +58,11 @@ public class MaterialSurfaceTypeChecker : MonoBehaviour
 
     public static int GetSurfaceType(Collider collider)
     {
+        if (collider.gameObject.TryGetComponent<SurfaceType>(out SurfaceType surfaceType))
+        {
+            return (int)surfaceType.type;
+        }
+
         collider.gameObject.TryGetComponent<Renderer>(out Renderer renderer);
         Material mat = null;
 
