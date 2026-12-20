@@ -58,6 +58,7 @@ public class MannequinEnemy : Enemy, IHasMeleeAttack
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        CreateStateMachine(new StateMachine_Mannequin(this));
         engageRange = defaultEngageRange;
         moveWhileAttacking = goal == Goal.GetWeapon ? false : moveWhileAttacking;
         if (SpawnAgro)

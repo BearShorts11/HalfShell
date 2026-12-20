@@ -12,10 +12,21 @@ public class Juggernaut : Enemy, IHasMeleeAttack, IHasRangedAttack
     [Header("Juggernaut Variables")]
 
     [SerializeField] private float _shotOffset;
-    public float ShotOffset { get { return _shotOffset; } }
+    public float shotOffset { get { return _shotOffset; } }
     public GameObject ProjectilePrefab;
 
     public bool PlayerInTrigger { get; set; }
+
+    public bool useFirePoints { get; set; } = false;
+
+    public List<Transform> FirePoints { get; set; }
+
+    public float tooCloseRange { get; set; } = 0f;
+
+    public float minFireRate { get; set; } = 0f;
+    public float maxFireRate { get; set; } = 0f;
+
+    public float maxDistanceFromPlayer { get; set; } = 0f;
 
     /// <summary>
     /// when chasing, the Juggernaut will attempt to get withing melee range withing a certain period of time (this.)
@@ -28,11 +39,21 @@ public class Juggernaut : Enemy, IHasMeleeAttack, IHasRangedAttack
     /// </summary>
     public float nextTimeToRangedAttack { get; private set; }
 
+    public bool hasLOS { get; }
+
+    public float nextTimeToFire { get; set; }
+
     public EventReference meleeSwingSound;
     public EventReference rangeAttackSound;
     public EventReference fireBallSound;
 
-    private void Start()
+    private void Awake()
+    {
+        CreateStateMachine(new StateMachine_Juggernaut(this));
+        base.Startup();
+    }
+
+    /*private void Start()
     {
         //base.Startup();
 
@@ -57,7 +78,7 @@ public class Juggernaut : Enemy, IHasMeleeAttack, IHasRangedAttack
         {
             gibSound = RuntimeManager.PathToEventReference("event:/Explosions/Gib_Explosion");
         }
-    }
+    }*/
 
     private void Update()
     {
@@ -140,8 +161,8 @@ public class Juggernaut : Enemy, IHasMeleeAttack, IHasRangedAttack
         //bullet.transform.parent = transform;
 
 
-        Vector3 playerCurrPos = Player.transform.position + new Vector3(UnityEngine.Random.Range(-ShotOffset, ShotOffset),
-            UnityEngine.Random.Range(-ShotOffset, ShotOffset), UnityEngine.Random.Range(-ShotOffset, ShotOffset));
+        Vector3 playerCurrPos = Player.transform.position + new Vector3(UnityEngine.Random.Range(-shotOffset, shotOffset),
+            UnityEngine.Random.Range(-shotOffset, shotOffset), UnityEngine.Random.Range(-shotOffset, shotOffset));
         bullet.GetComponent<EnemyBullet>().GiveTarget(playerCurrPos);
 
         //play sound

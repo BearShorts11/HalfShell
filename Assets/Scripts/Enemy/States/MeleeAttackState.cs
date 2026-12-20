@@ -9,31 +9,36 @@ public class MeleeAttackState : State
     /// <summary>
     /// Attack animation length. Determines when to switch states and when to check if the player is still in range for an attack or not
     /// </summary>
-    private float attackTimer;
-    private bool hitPlayer;
+    protected float attackTimer;
+    protected bool hitPlayer;
 
-    Juggernaut ownerJuggernaut;
-    MannequinEnemy ownerMannequin;
+    //Juggernaut ownerJuggernaut;
+    //MannequinEnemy ownerMannequin;
 
     public MeleeAttackState(Enemy owner)
     { 
         this.Owner = owner;
         attackTimer = owner.attackTimer;
-        ownerJuggernaut = owner as Juggernaut;
-        ownerMannequin = owner as MannequinEnemy;
+        //ownerJuggernaut = owner as Juggernaut;
+        //ownerMannequin = owner as MannequinEnemy;
     }
 
     public override void Enter()
     {
         attackTimer = Owner.attackTimer;
-        if (Owner.agent.isOnNavMesh && ownerMannequin is null) Owner.agent.isStopped = true;
+        //if (Owner.agent.isOnNavMesh && ownerMannequin is null) Owner.agent.isStopped = true;
         if (Owner.animator != null) Owner.animator.SetTrigger("Attacking");
         hitPlayer = false;
 
-        if (ownerJuggernaut is not null)
+        /*if (ownerJuggernaut is not null)
         {
             ownerJuggernaut.soundEvents.PlaySoundAttached(ownerJuggernaut.meleeSwingSound);
-        }
+        }*/
+    }
+
+    protected virtual bool CanAttack()
+    {
+        return true;
     }
 
     public override void Update()
@@ -45,9 +50,9 @@ public class MeleeAttackState : State
             return;
         }
 
-        if (ownerMannequin is not null)
+        if (!CanAttack())
         {
-            if (!ownerMannequin.isEngaging) return;
+            return;
         }
 
         attackTimer -= Time.deltaTime;
@@ -74,19 +79,19 @@ public class MeleeAttackState : State
                 hitPlayer = true;
             }
 
-                //automatically switch to cooldown after attack timer is done
-                Owner.stateMachine._cooldownState.SetCooldownTime(Owner.attackCooldown);
-                Owner.stateMachine.TransitionTo(Owner.stateMachine._cooldownState);
+            //automatically switch to cooldown after attack timer is done
+            Owner.stateMachine._cooldownState.SetCooldownTime(Owner.attackCooldown);
+            Owner.stateMachine.TransitionTo(Owner.stateMachine._cooldownState);
         }
 
-        //melee basic never stop chasing, juggernaut can switch to his ranged attack
+        /*//melee basic never stop chasing, juggernaut can switch to his ranged attack
         if (Owner is Juggernaut)
         {
             if (Vector3.Distance(Owner.transform.position, Owner.Player.transform.position) > Owner.attackRange)
             {
                 Owner.stateMachine.TransitionTo(Owner.stateMachine._chaseState);
             }
-        }
+        }*/
 
     }
 

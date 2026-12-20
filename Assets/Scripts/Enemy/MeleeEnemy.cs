@@ -10,6 +10,7 @@ public class MeleeEnemy : Enemy, IHasMeleeAttack
 
     private void Awake()
     {
+        CreateStateMachine(new StateMachine_MeleeEnemy(this));
         base.Startup();
     }
 

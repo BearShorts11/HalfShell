@@ -132,9 +132,14 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     private Vector3 velocity { get { return transform.InverseTransformDirection(agent.velocity) * agent.velocity.sqrMagnitude; } } 
 
-    protected void CreateStateMachine(StateMachine statemachine)
+    /// <summary>
+    /// Initialize a new statemachine that controls this enemy's behavior.
+    /// Can load custom statemachines, provided that they are a child of the StateMachine script.
+    /// </summary>
+    /// <param name="newStateMachine"></param>
+    protected void CreateStateMachine(StateMachine newStateMachine)
     {
-        stateMachine = statemachine;
+        stateMachine = newStateMachine;
 
         if (SpawnAgro)
         {

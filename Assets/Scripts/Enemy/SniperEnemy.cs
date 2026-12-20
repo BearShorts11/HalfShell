@@ -33,6 +33,7 @@ public class SniperEnemy : RangedEnemy
 
     void Awake()
     {
+        CreateStateMachine(new StateMachine_SniperEnemy(this));
         base.Startup();
         nextTimeToFire = setFireRate;
     }
@@ -76,6 +77,13 @@ public class SniperEnemy : RangedEnemy
                 }
             }
         }
+    }
+
+    public void UpdateNextTimeToFire()
+    {
+        if (!hasLOS) { nextTimeToFire += Time.deltaTime; }
+        else
+            nextTimeToFire = Time.time + (setFireRate + prefireTime);
     }
 
     public override bool SpottedPlayer()
@@ -144,7 +152,7 @@ public class SniperEnemy : RangedEnemy
         if (!firingSound.IsNull)
             RuntimeManager.PlayOneShot(firingSound, transform.position);
 
-        Vector3 inaccuracy = new Vector3(Random.Range(-ShotOffset,ShotOffset), Random.Range(-ShotOffset, ShotOffset), Random.Range(-ShotOffset, ShotOffset));
+        Vector3 inaccuracy = new Vector3(Random.Range(-shotOffset,shotOffset), Random.Range(-shotOffset, shotOffset), Random.Range(-shotOffset, shotOffset));
 
         LineRenderer bt = Instantiate<LineRenderer>(bulletTracer, gunChild.position, Quaternion.identity);
 

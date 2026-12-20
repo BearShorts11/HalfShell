@@ -32,15 +32,8 @@ public class CooldownState : State
 
         if (timer <= 0)
         {
-            switch (Owner)
-            {
-                case RangedEnemy:
-                        break;
-                default:
-                        if (Owner.agent.isActiveAndEnabled && Owner.agent.isOnNavMesh) Owner.agent.isStopped = false;
-                        Owner.stateMachine.TransitionTo(Owner.stateMachine._chaseState);
-                    break;
-            }
+            if (Owner.agent.isActiveAndEnabled && Owner.agent.isOnNavMesh) Owner.agent.isStopped = false;
+            Owner.stateMachine.TransitionTo(Owner.stateMachine._chaseState);
         }
     }
 

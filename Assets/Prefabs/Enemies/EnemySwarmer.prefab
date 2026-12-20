@@ -205927,6 +205927,7 @@ MonoBehaviour:
   explosionForce: 50
   explosionRadius: 5
   explosionLift: 0.2
+  strangeVisibility: 0
   ragdollEnabled: 0
   mesh: {fileID: 9064476661948245281}
   meshes: []
@@ -216292,8 +216293,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 2, z: 1}
-  m_Center: {x: 0, y: 0, z: 0.5}
+  m_Size: {x: 1.5, y: 2, z: 1.6761446}
+  m_Center: {x: 0, y: 0, z: 0.8380723}
 --- !u!114 &6539027388351777742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381134,7 +381135,7 @@ MonoBehaviour:
   agent: {fileID: 0}
   animator: {fileID: 0}
   ragdollController: {fileID: 0}
-  rigidbody: {fileID: 0}
+  rb: {fileID: 0}
   BloodSplatterProjector: {fileID: 7463983661494074983, guid: 6e1ea0ad5aa349149b58f8e731a706ec, type: 3}
   FullyGibbedParticle: {fileID: 4896151076121982080}
   fireParticles:
@@ -381150,6 +381151,7 @@ MonoBehaviour:
   damageCooldown: 0.5
   knockbackAmount: 0
   <maxHealth>k__BackingField: 80
+  corpseGibThreshold: 0
   Docile: 0
   SpawnAgro: 0
   AlwaysChase: 0
@@ -381192,6 +381194,13 @@ MonoBehaviour:
       Data3: -1644899932
       Data4: 479449000
     Path: event:/Enemy/EnemyBurning
+  gibSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   surfaceType: 5
 --- !u!114 &1697274530351514028
 MonoBehaviour:

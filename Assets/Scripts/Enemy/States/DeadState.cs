@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
-using UnityEditor;
-using PixelCrushers.DialogueSystem.Demo;
 
 /// <summary>
 /// Handles enemy death behavior: state where the enemy performs death actions
+/// 
+/// This is a generic state
 /// </summary>
 public class DeadState : State
 {
@@ -21,11 +21,10 @@ public class DeadState : State
         if (Owner.agent.isActiveAndEnabled) Owner.agent.isStopped = true;
         //Object.Destroy(Owner.gameObject, 10f);
 
-        //take out when he gets the below componenets
-        //if (Owner is Juggernaut) return;
-
-        Owner.animator.enabled = false;
-        Owner.ragdollController.EnableRagdoll(true);
+        if (Owner.animator)
+            Owner.animator.enabled = false;
+        if (Owner.ragdollController)
+            Owner.ragdollController.EnableRagdoll(true);
 
         Owner.OnDeath?.Invoke();
 
@@ -40,7 +39,7 @@ public class DeadState : State
             }
         }
 
-        switch (Owner)
+        /*switch (Owner)
         {
             case RangedEnemy:
                 if ((Owner as RangedEnemy).AllowSlugDrops == false) break;
@@ -60,7 +59,7 @@ public class DeadState : State
                 Owner.GetComponent<CapsuleCollider>().enabled = false;
                 if (Owner.GetComponent<BoxCollider>() != null) Owner.GetComponent<BoxCollider>().enabled = false;
                 break;
-        }
+        }*/
     }
 
     public override void Exit()
