@@ -140,6 +140,17 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected void CreateStateMachine(StateMachine newStateMachine)
     {
         stateMachine = newStateMachine;
+    }
+
+    protected void Startup()
+    {
+        if (stateMachine == null)
+            CreateStateMachine(new StateMachine(this));
+
+        Player = FindFirstObjectByType<PlayerBehavior>();
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        ragdollController = GetComponentInChildren<RagdollController>();
 
         if (SpawnAgro)
         {
@@ -147,14 +158,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             stateMachine.Initialize(stateMachine._chaseState);
         }
         else stateMachine.Initialize(stateMachine._idleState);
-    }
 
-    protected void Startup()
-    {
-        Player = FindFirstObjectByType<PlayerBehavior>();
-        agent = GetComponent<NavMeshAgent>();
-        animator = GetComponentInChildren<Animator>();
-        ragdollController = GetComponentInChildren<RagdollController>();
 
         if (BloodSplatterProjector != null)
         {
@@ -178,9 +182,6 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         {
             gibSound = RuntimeManager.PathToEventReference("event:/Explosions/Gib_Explosion");
         }
-
-        if (stateMachine == null)
-            CreateStateMachine(new StateMachine(this));
     }
 
     /// <summary>
